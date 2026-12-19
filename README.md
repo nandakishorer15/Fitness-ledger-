@@ -44,3 +44,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Please open an issue before large change
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+## Continuous integration
+
+The Android CI workflow provisions Android SDK platform 35 and build-tools 35.0.0, builds the debug variant, runs local unit tests, and uploads the APK as a workflow artifact.
