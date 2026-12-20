@@ -2,14 +2,10 @@
 
 Last updated: 20 December 2026
 
-Fitness Ledger is an offline-first Android MVP.
+Fitness Ledger stores the numbers you enter — calories, protein, water, weight and the date of each entry — in the app's private storage on your device. Android backups are disabled, so these entries are not copied to cloud storage by the app.
 
-- Manual calorie, protein, water and weight entries are stored locally in the app's private preferences.
-- The app can request read-only access to step records through Android Health Connect.
-- Step data is requested only after the user taps the connect/refresh control and grants permission.
-- The app does not transmit these values to a server.
-- The app does not include advertising, analytics, account registration or third-party tracking.
+Step counts are the only data read from another source. They come from Android Health Connect, only after you tap the connect/refresh button and grant read access. The app never writes to Health Connect.
 
-Uninstalling the app or clearing its storage removes locally stored entries. Health Connect permissions can be reviewed or revoked in Android settings.
+The app has no account, server, analytics, advertising or third-party tracking. Nothing is transmitted off the device.
 
-This notice describes the current MVP, not planned features. If network, analytics, account or cloud-sync functionality is added later, this notice must be reviewed and updated before release.
+Uninstalling the app or clearing its storage removes your entries. Health Connect permissions can be reviewed and revoked in Android settings independently of the app.

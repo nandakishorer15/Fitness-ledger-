@@ -1,51 +1,57 @@
 # Fitness Ledger
 
-**An offline-first Android fitness journal built with Kotlin and Jetpack Compose.**
+A small Android journal for the numbers you actually track: calories, protein, water, weight and steps. It works offline, has no account, and keeps every entry in the app's private storage.
 
-Fitness Ledger is an Android MVP for recording daily nutrition totals, hydration and body weight, with optional read-only step import from Android Health Connect.
+## What it does
 
-## Current functionality
+- **Today** — log calories, protein and water; add water in 250 ml increments; record a weight check-in.
+- **History** — review the last seven days, see a simple calorie chart and streak, and reopen any day to edit it.
+- **Steps** — optionally import the current day's step count from Health Connect with read-only permission.
+- **Clear day** — remove a day's entry if you logged it by mistake.
 
-- Daily calorie, protein and water totals with local persistence.
-- Latest body-weight check-in with basic input validation.
-- Optional step-count import through Health Connect; access is read-only and user-controlled.
-- Dark Material 3 interface designed for phone screens.
-- No account, backend, analytics, advertising or cloud sync.
+Data stays on the device. There is no sign-in, server, analytics, advertising or sync.
 
-## Not included yet
+## What it does not do
 
-This release does not contain a food catalogue, barcode scanner, meal history, weight trend charts, GPS run tracking, Strava integration or coaching. Those require separate implementation and testing; they are not advertised as working features.
+No barcode scanning, food database, GPS tracking, social features, or cloud backup. Those are separate pieces of work and are not implied by this release.
 
-## Build
+## Build and test
 
-Requirements: JDK 17, Android SDK 35 and Gradle 8.9.
+Requirements: JDK 17, Android SDK platform 36 with build-tools 36.0.0, Gradle 8.11.1.
 
 ```bash
 gradle assembleDebug
 gradle testDebugUnitTest
 ```
 
-The debug APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-GitHub Actions runs the same build and unit-test tasks on pushes and pull requests. Download the APK from the workflow's **Artifacts** section.
+CI runs the same two tasks on every push to `main` and on pull requests. The debug APK is uploaded as a workflow artifact.
+
+## How it is put together
+
+| Area | Responsibility |
+| --- | --- |
+| `data/` | Entry models, key/value storage contract and repository |
+| `domain/` | Input validation, summaries and streak calculation (pure Kotlin) |
+| `health/` | Health Connect step access |
+| `ui/` | Compose screens and theme |
+| `LedgerViewModel.kt` | Screen state and edits |
+
+Entries are keyed by ISO date (`YYYY-MM-DD`), so a past day can be opened again. The storage contract keeps the repository testable without an Android device.
 
 ## Health Connect
 
-On a supported Android device, install or update Health Connect. In the app, select **Connect / refresh steps** and grant step-read access. If Health Connect is unavailable or permission is declined, the manual logging features remain usable.
+Install or update Health Connect, then tap **Import steps** and grant read access to step records. If Health Connect is unavailable or permission is declined, the rest of the app works normally. Permission can be revoked in Android settings at any time.
 
 ## Privacy
 
-All manually entered values are stored in this app's private SharedPreferences on the device. There is no server or account sync. See [PRIVACY.md](PRIVACY.md).
+See [PRIVACY.md](PRIVACY.md). Backups are disabled so entries are not copied to cloud storage.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please open an issue before large changes.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-
-## Continuous integration
-
-The Android CI workflow provisions Android SDK platform 35 and build-tools 35.0.0, builds the debug variant, runs local unit tests, and uploads the APK as a workflow artifact.
